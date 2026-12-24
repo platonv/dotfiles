@@ -44,10 +44,13 @@ map('n', 'n', 'nzzzv', { desc = 'Next match (centred)' })
 map('n', 'N', 'Nzzzv', { desc = 'Previous match (centred)' })
 
 -- ---------- Buffers & windows ----------
--- Buffer cycling: built-in [b / ]b. Window moves: C-h/j/k/l (vim-tmux-navigator).
+-- Buffer cycling: built-in [b / ]b. Window moves: C-h/j/k/l.
+for key, side in pairs { h = 'left', j = 'lower', k = 'upper', l = 'right' } do
+  vim.keymap.set('n', '<C-' .. key .. '>', '<C-w>' .. key, { desc = 'Go to ' .. side .. ' split' })
+end
 map('n', '<leader>bd', '<Cmd>bdelete<CR>', { desc = '[B]uffer [D]elete' })
 map('n', '<leader>bo', '<Cmd>%bdelete|edit#|bdelete#<CR>', { desc = '[B]uffer: close [O]thers' })
--- Same split keys as tmux: | or \ splits right, - splits down
+-- Split keys: | or \ splits right, - splits down
 map('n', '<leader>|', '<Cmd>vsplit<CR>', { desc = 'Split right' })
 map('n', '<leader>\\', '<Cmd>vsplit<CR>', { desc = 'Split right' })
 map('n', '<leader>-', '<Cmd>split<CR>', { desc = 'Split down' })

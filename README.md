@@ -36,7 +36,6 @@ Every step is safe to re-run. Each tool has its own script in `scripts/install/`
 | `starship` | core | prompt. Brew if available, else the official installer to `~/.local/bin` |
 | `nvm` | core | nvm + Node LTS |
 | `claude-code` | core | Claude Code CLI |
-| `tmux` | core | TPM + the plugins in `tmux/tmux.conf`: navigator, which-key, fzf, resurrect, continuum, theme |
 | `herdr` | optional | herdr TUI, a terminal multiplexer for coding agents, to `~/.local/bin` |
 | `rust` | optional | rustup. It adds `~/.cargo/env` to the machine's own shell files |
 | `sdkman` | optional | SDKMAN, plus any candidates you pass (`java scala sbt`) |
@@ -64,7 +63,7 @@ New machines get this from `zsh/zshrc.template`. On an existing machine, `instal
 | `zsh/path.zsh` | Homebrew/Linuxbrew, `~/.local/bin`, `~/bin`, `~/go/bin` |
 | `zsh/tools.zsh` | nvm, zoxide (`z foo` to jump, `zi` to pick with fzf) |
 | `zsh/aliases.zsh` | git aliases, `dot` / `dotup` |
-| `zsh/claude.zsh` | `cw <task>`: Claude in a new git worktree + tmux window |
+| `zsh/claude.zsh` | `cw <task>`: Claude in a new git worktree |
 
 Knobs to set before the source line: `ZSH_EXTRA_PLUGINS=(...)`, `DOTFILES_NO_STARSHIP=1`.
 
@@ -76,7 +75,6 @@ Knobs to set before the source line: `ZSH_EXTRA_PLUGINS=(...)`, `DOTFILES_NO_STA
 | `git/ignore` (global gitignore) | `~/.config/git/ignore` |
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
-| `tmux/tmux.conf` | `~/.tmux.conf` (machine overrides: `~/.tmux.local.conf`) |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `nvim/` (kickstart.nvim fork, `vim.pack`, Neovim ≥ 0.12) | `~/.config/nvim` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |
@@ -124,51 +122,22 @@ Leader is **Space**. Lost? Press **`<leader>?`** for a searchable list of every 
 | `<leader>w` | save |
 | `<leader>cf` | format buffer (also runs on save) |
 | `<leader>bd` / `<leader>bo` | close buffer / close all other buffers |
-| `<leader>\|` or `<leader>\` / `<leader>-` | split right / down (same keys as tmux) |
-| `C-h/j/k/l` | move between splits and tmux panes |
+| `<leader>\|` or `<leader>\` / `<leader>-` | split right / down |
+| `C-h/j/k/l` | move between splits |
 | visual `J` / `K`, `<` / `>` | move lines, indent while keeping the selection |
 
 Icons come from mini.icons and need a Nerd Font in the terminal. JetBrainsMono Nerd Font is installed by
 `packages/` and set in Ghostty. Custom config lives in `nvim/lua/custom/plugins/` (`keymaps.lua`, `explorer.lua`).
 
-### tmux keys
-
-Prefix is **`C-a`** (press twice to send a literal `C-a`). Tips for finding shortcuts:
-- **`prefix ?`** lists every binding with a description. All custom ones have one.
-- **`prefix Space`** opens a which-key style menu ([tmux-which-key](https://github.com/alexwforsythe/tmux-which-key)) for everything.
-- A red **PREFIX** badge in the status bar shows when the prefix is active.
-
-| Keys | Action |
-|---|---|
-| `C-h/j/k/l` (no prefix) | move between tmux panes **and** nvim splits ([vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)) |
-| `prefix \|` or `prefix \` / `prefix -` | split right / down, in the current directory |
-| `prefix h/j/k/l` | move between panes (fallback) |
-| `prefix H/J/K/L` | resize, repeatable |
-| `prefix z` / `prefix x` | zoom / kill pane |
-| `prefix c`, `prefix Tab`, `prefix < / >` | new window, last window, move window |
-| `prefix F` | fzf menu: switch/kill/rename sessions, windows, panes; run any tmux command ([tmux-fzf](https://github.com/sainnhe/tmux-fzf)) |
-| `prefix s` / `prefix N` | session tree / new session |
-| `prefix C-s` / `prefix C-r` | save / restore sessions now (also automatic, see below) |
-| `prefix Enter`, then `v` / `C-v` / `y` | copy mode: select / rectangle / copy to the system clipboard (OSC 52, works over SSH) |
-| `prefix C-l` | clear screen (plain `C-l` is pane navigation) |
-| `prefix r` | reload config |
-| `prefix I` / `prefix U` | install / update plugins |
-
-**Sessions survive reboots.** [tmux-continuum](https://github.com/tmux-plugins/tmux-continuum) saves every 15 minutes
-through [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect). The first `tmux` after a reboot restores
-sessions, windows, splits, working dirs, pane contents and programs (nvim, ssh, lazygit, ...).
-Saves go to `~/.local/share/tmux/resurrect/`. Autosave pauses while a second tmux server is running, so two
-environments can't overwrite each other's saves.
-
 Ghostty's own `ctrl+h/j/k/l` split navigation is `performable:`. Ghostty only takes the key
-when it has a split in that direction, so in a single Ghostty pane the keys reach tmux and nvim.
+when it has a split in that direction, so in a single Ghostty pane the keys reach nvim.
 
 ## Claude Code in Herdr
 
 [Herdr](https://herdr.dev) is the main way to run Claude Code sessions now. It keeps agents running after you
 disconnect and shows which one is working, blocked or done. Install it with `./install.sh tool herdr`, then run `herdr`.
 
-Prefix is **`ctrl+b`** (tmux keeps `C-a`). `prefix ?` lists every binding.
+Prefix is **`ctrl+a`**. `prefix ?` lists every binding.
 
 | Keys | Action |
 |---|---|
@@ -184,35 +153,12 @@ Prefix is **`ctrl+b`** (tmux keeps `C-a`). `prefix ?` lists every binding.
 - **Skill:** teach Claude to control herdr with
   `mkdir -p ~/.claude/skills/herdr && herdr --skill > ~/.claude/skills/herdr/SKILL.md`. Repeat after updating herdr.
 - **Session context:** a SessionStart hook (`ai/claude/hooks/session-context.sh`) tells each Claude which host and
-  terminal (herdr, tmux, SSH) it runs in. Facts about one machine go in the untracked `~/.claude/host-context.md`.
-
-## Claude Code in tmux
-
-The older setup. It still works and is useful where Herdr isn't installed.
-
-| Do | How |
-|---|---|
-| Claude in the current dir | `prefix a` → `n` |
-| Parallel task, isolated | `cw <task>` in a shell, or `prefix a` → `w`. Opens window `cc:<task>` running `claude -w <task>`: its own git worktree in `.claude/worktrees/<task>` on branch `worktree-<task>` |
-| Continue / pick an old conversation | `prefix a` → `c` / `r` |
-| Find the Claude that needs you | `prefix a` → `j` (tree of windows that are waiting or done) |
-| Background agents (`claude --bg`) | `prefix a` → `b` (`claude agents` view) |
-| Newline in Claude's input | `Shift+Enter` |
-
-**Status icons:** Claude Code hooks (`ai/claude/hooks/tmux-status.sh`, wired in `ai/claude/settings.json`) mark each window:
-󰔟 working, 󰂚 waiting for you (permission or input), ✓ done. The yellow `󰂚 N` badge at the right of the
-status bar counts the Claude windows waiting on you across **all** sessions, so nothing gets missed
-in a session you're not looking at.
-
-**After a reboot**, resurrect restarts each Claude as `claude --continue` in its pane's directory.
-Every project and worktree resumes its own last conversation.
+  terminal (herdr, SSH) it runs in. Facts about one machine go in the untracked `~/.claude/host-context.md`.
 
 Rules of thumb:
 - **Parallel edits:** one worktree per task (`cw`). Never run two Claudes editing the same checkout.
 - **Read-only fan-out** (research, review, running tests): subagents inside one session. Cheaper, and their noise stays out of the main session's context.
-- **Fire-and-forget:** `claude --bg "..."`, then check on it with `prefix a` → `b`.
 - `claude -w` only works in a git repo you've already trusted (run plain `claude` there once). On exit Claude asks whether to keep the worktree.
-- In Claude's input, `C-a` (start of line) is the tmux prefix, so press it twice.
 
 ## Public repo: what stays out
 
@@ -223,7 +169,6 @@ They go in local files that git never sees:
 |---|---|
 | `~/.zshrc` | everything machine-specific in the shell |
 | `~/.gitconfig.local` | git identity, credential helper, `includeIf` for other identities |
-| `~/.tmux.local.conf` | machine-specific tmux overrides |
 | `~/.claude/host-context.md` | facts about this machine, added to every Claude Code session |
 | `packages/Brewfile.local` | extra packages for one machine (gitignored) |
 | `~/.config/dotfiles/blocklist` | words the leak check must reject |

@@ -884,7 +884,7 @@ do
 
   -- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --
-  --  Loads every file in lua/custom/plugins/ (e.g. tmux-navigator.lua)
+  --  Loads every file in lua/custom/plugins/ (e.g. keymaps.lua)
   require 'custom.plugins'
 end
 

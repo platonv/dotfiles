@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code SessionStart hook: tell the agent where it is running (host, herdr / tmux / ssh,
+# Claude Code SessionStart hook: tell the agent where it is running (host, herdr / ssh,
 # neighbouring terminals). Whatever this prints is added to the session's context, so keep it
 # short. Wired up in ai/claude/settings.json, which is shared between machines: detect, don't assume.
 # Machine-specific facts go in ~/.claude/host-context.md (untracked), printed as is.
@@ -20,9 +20,6 @@ echo "$line"
 
 if [ "${HERDR_ENV:-}" = 1 ]; then
   echo "- Runtime: herdr TUI pane ${HERDR_PANE_ID:-?} (workspace ${HERDR_WORKSPACE_ID:-?}). Control it with the herdr skill."
-elif [ -n "${TMUX:-}" ]; then
-  where=$(limit tmux display-message -p -t "${TMUX_PANE:-}" 'session "#S", window "#W"' 2>/dev/null)
-  echo "- Runtime: tmux${where:+, $where}"
 elif [ -n "${HC_TERMINAL_ID:-}" ]; then
   me=$(limit hc get "$HC_TERMINAL_ID" --json 2>/dev/null </dev/null |
     jq -r '"\"\(.name // "unnamed")\", space \(.labels["herdr.space"] // "unknown")"' 2>/dev/null)
@@ -32,8 +29,8 @@ elif [ -n "${HC_TERMINAL_ID:-}" ]; then
   [ -n "$others" ] && echo "- Other Claude terminals: $others"
   echo "- To look at another terminal use the herdr MCP (if connected) or \`hc read <id>\`. Don't send to, interrupt or close terminals you didn't start unless the user asks. The herdr skill is for the TUI only, not for this terminal."
 elif [ -n "${SSH_CONNECTION:-}" ]; then
-  echo "- Runtime: plain SSH shell, not in herdr or tmux. The session ends if the connection drops."
+  echo "- Runtime: plain SSH shell, not in herdr. The session ends if the connection drops."
 else
-  echo "- Runtime: not in herdr or tmux (local terminal, IDE, remote control or a headless run)."
+  echo "- Runtime: not in herdr (local terminal, IDE, remote control or a headless run)."
 fi
 exit 0

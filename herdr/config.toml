@@ -1,6 +1,8 @@
 # herdr TUI config, linked to ~/.config/herdr/config.toml.
 # All defaults: herdr --default-config. Validate: herdr config check. Apply: herdr server reload-config.
-# The prefix is ctrl+b (the default), so it doesn't clash with tmux's C-a.
+
+[keys]
+prefix = "ctrl+a"
 
 # Plugin keys. The plugins' own suggestions (prefix+e/o/g) are taken by herdr defaults, so these use free keys.
 [[keys.command]]

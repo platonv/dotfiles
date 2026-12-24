@@ -34,14 +34,7 @@ Personal dotfiles for Ubuntu and macOS. `README.md` has the full layout. This fi
 - `nvim/` is a kickstart.nvim fork on `vim.pack` (Neovim ≥ 0.12). `nvim-pack-lock.json` pins plugins and is tracked.
   Custom plugins go in `nvim/lua/custom/plugins/*.lua`: `keymaps.lua` (personal keymaps, every one needs a `desc`),
   `explorer.lua` (neo-tree, right side). Keep `init.lua` close to upstream kickstart so it stays easy to compare.
-- `tmux/tmux.conf` → `~/.tmux.conf` (not XDG: tmux-which-key's XDG mode uses GNU-only `realpath --relative-to`).
-  Give every new binding a `-N "note"` so `prefix ?` stays a complete cheat sheet. Plugins via TPM in `~/.tmux/plugins`.
-  `C-h/j/k/l` are shared by Ghostty (`performable:`), tmux and nvim (vim-tmux-navigator), so keep all three in sync.
-- Claude Code + tmux: `ai/claude/hooks/tmux-status.sh` sets the tmux window option `@claude_state`
-  (busy|waiting|done) and the global `@claude_attention`. `tmux/tmux.conf` renders them (`@claude_icons`, status-right)
-  and has the `prefix a` menu. `tmux/claude-task.sh` is the shared launcher for `cw` and the menu. Change state names
-  in all three places at once.
-- Herdr is the main way to run Claude Code; tmux is the older alternative. `herdr/config.toml` holds the TUI keys,
+- Claude Code runs in Herdr. `herdr/config.toml` holds the TUI keys,
   `nvim/lua/custom/plugins/herdr.lua` the nvim side. Keep the key tables in the README in sync with both.
 - `ai/claude/hooks/session-context.sh` prints where a session runs. It must stay generic: machine facts go in the
   untracked `~/.claude/host-context.md`.
@@ -61,7 +54,6 @@ Personal dotfiles for Ubuntu and macOS. `README.md` has the full layout. This fi
 | Add an alias | `zsh/aliases.zsh` |
 | Check zsh | `zsh -n zsh/*.zsh`, then test via a temp `ZDOTDIR` with a `.zshrc` copied from `zsh/zshrc.template` |
 | Check Ghostty | `ghostty +validate-config --config-file=ghostty/config.ghostty` |
-| Check tmux | `tmux -L test -f tmux/tmux.conf new -d && tmux -L test show-messages; tmux -L test kill-server` |
 | Check starship | `STARSHIP_CONFIG=starship/starship.toml starship prompt` (no warnings printed) |
 | Check scripts | `bash -n install.sh scripts/*.sh scripts/install/*.sh packages/*.sh` (and `shellcheck` if installed) |
 

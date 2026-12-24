@@ -1,16 +1,14 @@
-# Claude Code helpers. Sourced by base.zsh. See README "Claude Code in tmux".
+# Claude Code helpers. Sourced by base.zsh. See README "Claude Code in Herdr".
 
-# cw <task> [claude args...]: start Claude on <task> in its own git worktree.
-# Inside tmux it opens a new window named "cc:<task>" in the current session, so its status icon
-# shows up in the status bar. Outside tmux it runs in the current terminal.
+# cw <task> [claude args...]: start Claude on <task> in its own git worktree:
+# <repo>/.claude/worktrees/<task>, branch worktree-<task>. On exit Claude asks whether to keep it.
 cw() {
-  if [[ -z "$1" ]]; then
-    echo "usage: cw <task-name> [claude args...]" >&2
+  if [[ ! "$1" =~ ^[A-Za-z0-9._-]+$ ]]; then
+    echo "usage: cw <task-name> [claude args...]  (name: letters, digits, . _ -)" >&2
     return 1
   fi
-  if [[ -n "$TMUX" ]]; then
-    tmux new-window -n "cc:$1" -c "$PWD" "$DOTFILES/tmux/claude-task.sh" "$@"
-  else
-    "$DOTFILES/tmux/claude-task.sh" "$@"
-  fi
+  local task="$1"; shift
+  claude -w "$task" -n "$task" "$@" && return 0
+  echo "claude -w failed. Usually: not a git repo, or not trusted yet (run plain 'claude' here once)." >&2
+  return 1
 }

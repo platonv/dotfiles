@@ -32,8 +32,8 @@ keybind = alt+minus=new_split:down
 keybind = alt+enter=new_split:down
 
 # Navigate Ghostty splits vim style. `performable:` means Ghostty only takes the key
-# when there's a split to move to. Otherwise C-h/j/k/l pass through to tmux / nvim
-# (vim-tmux-navigator), so a single Ghostty pane running tmux works as expected.
+# when there's a split to move to. Otherwise C-h/j/k/l pass through to nvim
+# (its split navigation keys), so a single Ghostty pane works as expected.
 keybind = performable:ctrl+h=goto_split:left
 keybind = performable:ctrl+j=goto_split:down
 keybind = performable:ctrl+k=goto_split:up
