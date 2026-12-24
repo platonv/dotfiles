@@ -41,9 +41,13 @@ Personal dotfiles for Ubuntu and macOS. `README.md` has the full layout. This fi
   (busy|waiting|done) and the global `@claude_attention`. `tmux/tmux.conf` renders them (`@claude_icons`, status-right)
   and has the `prefix a` menu. `tmux/claude-task.sh` is the shared launcher for `cw` and the menu. Change state names
   in all three places at once.
+- Herdr is the main way to run Claude Code; tmux is the older alternative. `herdr/config.toml` holds the TUI keys,
+  `nvim/lua/custom/plugins/herdr.lua` the nvim side. Keep the key tables in the README in sync with both.
+- `ai/claude/hooks/session-context.sh` prints where a session runs. It must stay generic: machine facts go in the
+  untracked `~/.claude/host-context.md`.
 - `starship/starship.toml` uses an explicit `format` allow-list. Don't add cloud/k8s context modules.
   Nerd Font glyphs can get stripped by some editors and tools, so check them with a codepoint dump after editing.
-- `ai/claude/` holds only Claude Code `settings.json` for now. `~/.claude/CLAUDE.md` stays per machine and isn't tracked yet.
+- `ai/claude/` holds Claude Code `settings.json` and its hooks. `~/.claude/CLAUDE.md` stays per machine and isn't tracked yet.
 
 ## Common tasks
 

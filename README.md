@@ -37,6 +37,7 @@ Every step is safe to re-run. Each tool has its own script in `scripts/install/`
 | `nvm` | core | nvm + Node LTS |
 | `claude-code` | core | Claude Code CLI |
 | `tmux` | core | TPM + the plugins in `tmux/tmux.conf`: navigator, which-key, fzf, resurrect, continuum, theme |
+| `herdr` | optional | herdr TUI, a terminal multiplexer for coding agents, to `~/.local/bin` |
 | `rust` | optional | rustup. It adds `~/.cargo/env` to the machine's own shell files |
 | `sdkman` | optional | SDKMAN, plus any candidates you pass (`java scala sbt`) |
 
@@ -76,6 +77,7 @@ Knobs to set before the source line: `ZSH_EXTRA_PLUGINS=(...)`, `DOTFILES_NO_STA
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `tmux/tmux.conf` | `~/.tmux.conf` (machine overrides: `~/.tmux.local.conf`) |
+| `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `nvim/` (kickstart.nvim fork, `vim.pack`, Neovim ≥ 0.12) | `~/.config/nvim` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |
 | `ai/claude/settings.json` | `~/.claude/settings.json` |
@@ -161,7 +163,32 @@ environments can't overwrite each other's saves.
 Ghostty's own `ctrl+h/j/k/l` split navigation is `performable:`. Ghostty only takes the key
 when it has a split in that direction, so in a single Ghostty pane the keys reach tmux and nvim.
 
+## Claude Code in Herdr
+
+[Herdr](https://herdr.dev) is the main way to run Claude Code sessions now. It keeps agents running after you
+disconnect and shows which one is working, blocked or done. Install it with `./install.sh tool herdr`, then run `herdr`.
+
+Prefix is **`ctrl+b`** (tmux keeps `C-a`). `prefix ?` lists every binding.
+
+| Keys | Action |
+|---|---|
+| `prefix v` / `prefix -` | split right / down |
+| `prefix c` / `prefix q` | new tab / detach (everything keeps running) |
+| `prefix d` / `prefix alt+g` | git changes in a sidebar / tab ([gitview](https://github.com/ChmaraX/herdr-gitview)) |
+| `prefix f` / `prefix a` | nvim sidebar / open a file the agent touched ([herdr-nvim](https://github.com/ChmaraX/herdr-nvim)) |
+| nvim: `<leader>ac`, `<leader>as` / `<leader>aS` | comment on code, then paste / submit the comments to an agent |
+
+- **Plugins** are installed per machine: `herdr plugin install ChmaraX/herdr-gitview`, same for `herdr-nvim`.
+  Check first that herdr-nvim's prebuilt binary supports your glibc. If it doesn't, the installer compiles it with
+  cargo, which can use over 2 GB of RAM.
+- **Skill:** teach Claude to control herdr with
+  `mkdir -p ~/.claude/skills/herdr && herdr --skill > ~/.claude/skills/herdr/SKILL.md`. Repeat after updating herdr.
+- **Session context:** a SessionStart hook (`ai/claude/hooks/session-context.sh`) tells each Claude which host and
+  terminal (herdr, tmux, SSH) it runs in. Facts about one machine go in the untracked `~/.claude/host-context.md`.
+
 ## Claude Code in tmux
+
+The older setup. It still works and is useful where Herdr isn't installed.
 
 | Do | How |
 |---|---|
@@ -197,6 +224,7 @@ They go in local files that git never sees:
 | `~/.zshrc` | everything machine-specific in the shell |
 | `~/.gitconfig.local` | git identity, credential helper, `includeIf` for other identities |
 | `~/.tmux.local.conf` | machine-specific tmux overrides |
+| `~/.claude/host-context.md` | facts about this machine, added to every Claude Code session |
 | `packages/Brewfile.local` | extra packages for one machine (gitignored) |
 | `~/.config/dotfiles/blocklist` | words the leak check must reject |
 
