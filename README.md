@@ -76,6 +76,7 @@ Knobs to set before the source line: `ZSH_EXTRA_PLUGINS=(...)`, `DOTFILES_NO_STA
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
+| `herdr/app-keys.linux.json` | `~/.config/herdr-app/keys.json` (Linux only) |
 | `nvim/` (kickstart.nvim fork, `vim.pack`, Neovim ≥ 0.12) | `~/.config/nvim` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |
 | `ai/claude/settings.json` | `~/.claude/settings.json` |
@@ -100,8 +101,11 @@ Anything `link.sh` would replace gets moved to `~/.dotfiles-backup/<timestamp>/`
 |---|---|
 | `ctrl+shift+o` / `ctrl+shift+e` | split right / down (Ghostty defaults) |
 | `ctrl+h/j/k/l` | move between splits |
+| `ctrl+alt+shift+n` | new window (`ctrl+shift+n` goes to herdr) |
 | `alt+.` | command palette |
 | `ctrl+shift+f` | search scrollback |
+
+On Linux, Ghostty unbinds its defaults on `ctrl+shift+t/w/n/p/enter`, `ctrl+tab`, `ctrl+,` and `alt+1..9` so herdr gets them.
 
 ### nvim keys
 
@@ -134,16 +138,23 @@ when it has a split in that direction, so in a single Ghostty pane the keys reac
 [Herdr](https://herdr.dev) is the main way to run Claude Code sessions now. It keeps agents running after you
 disconnect and shows which one is working, blocked or done. Install it with `./install.sh tool herdr`, then run `herdr`.
 
-Prefix is **`ctrl+a`**. `prefix ?` lists every binding.
+Keys copy the macOS Herdr app, with `ctrl+shift` where the Mac uses `cmd` (plain `ctrl+letter` stays
+with the shell). The TUI (`herdr/config.toml`) and the Linux desktop app (`herdr/app-keys.linux.json`,
+linked to `~/.config/herdr-app/keys.json`) share the map. Prefix is **`ctrl+a`**. `prefix ?` lists every binding.
 
-| Keys | Action |
-|---|---|
-| `alt+\` / `alt+-` | split right / down |
-| `alt+x` / `alt+z` | close / zoom pane |
-| `prefix h/j/k/l`, `prefix tab` | move between panes, last pane |
-| `alt+shift+h/j/k/l` | resize pane |
-| `alt+t`, `alt+[` / `alt+]`, `alt+1..9` | new tab, prev / next tab, jump to tab |
-| `alt+a` / `alt+shift+a` | next / previous agent (the ones waiting for you sort first) |
+| Keys | macOS app | Action |
+|---|---|---|
+| `ctrl+shift+t` / `ctrl+shift+w` | `⌘T` / `⌘W` | new / close tab |
+| `ctrl+tab` / `ctrl+shift+tab`, `ctrl+1..9` | `⌃Tab`, `⌘1..9` | next / prev tab, jump to tab |
+| `ctrl+shift+n`, `alt+1..9` | `⌘N`, `⌃1..9` | new space, jump to space |
+| `ctrl+alt+]` / `ctrl+alt+[` | `⌘⌥]` / `⌘⌥[` | next / prev space |
+| `ctrl+shift+]` / `ctrl+shift+[` | `⌘]` / `⌘[` | next / prev agent (the ones waiting for you sort first) |
+| `ctrl+shift+d` / `ctrl+alt+shift+d` | `⌘D` / `⌘⇧D` | split right / down |
+| `ctrl+alt+shift+w`, `ctrl+shift+enter` | `⌘⇧W`, `⌘⇧↩` | close / zoom pane |
+| `alt+arrows` | `⌘⌥arrows` | move between panes (`prefix h/j/k/l` too, `prefix tab` = last pane) |
+| `alt+shift+h/j/k/l` | | resize pane (TUI) / swap pane (app) |
+| `ctrl+shift+b`, `ctrl+shift+p`, `ctrl+,`, `ctrl+shift+/` | `⌘B`, `⌘⇧P`, `⌘,`, `⌘/` | sidebar, goto/palette, settings, help |
+| `F2` / `shift+F2` | same | rename tab / space |
 | `prefix shift+g`, `prefix shift+o`, `prefix shift+k` | new / open / remove worktree space |
 | `alt+g` | lazygit popup |
 | `prefix q` | detach (everything keeps running) |

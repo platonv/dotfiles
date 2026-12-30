@@ -27,14 +27,19 @@ shell-integration-features = cursor,sudo,title
 macos-option-as-alt = true
 
 # ---------- Splits / tabs ----------
-# The alt+ pane/tab layer belongs to herdr (~/.config/herdr/config.toml), which runs
-# inside Ghostty, so Ghostty must not grab those keys. Ghostty splits/tabs are still
-# available from the right-click menu and the default ctrl+shift binds.
-keybind = alt+backslash=unbind
-keybind = alt+minus=unbind
-keybind = alt+t=unbind
-keybind = alt+x=unbind
-keybind = alt+z=unbind
+# herdr runs inside Ghostty and uses macOS-app-style keys (herdr/config.toml): ctrl+shift
+# for the Mac's cmd, alt+1..9 for spaces. Ghostty's Linux defaults on those keys are unbound
+# so they reach herdr. Ghostty splits stay on ctrl+shift+o / ctrl+shift+e.
+# (On macOS these are no-ops: Ghostty's own bindings there use cmd.)
+keybind = ctrl+shift+t=unbind
+keybind = ctrl+shift+w=unbind
+keybind = ctrl+tab=unbind
+keybind = ctrl+shift+tab=unbind
+keybind = ctrl+shift+enter=unbind
+keybind = ctrl+,=unbind
+keybind = ctrl+shift+p=unbind
+keybind = ctrl+shift+n=unbind
+keybind = ctrl+alt+shift+n=new_window
 keybind = alt+digit_1=unbind
 keybind = alt+1=unbind
 keybind = alt+digit_2=unbind

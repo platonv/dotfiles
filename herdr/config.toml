@@ -7,30 +7,55 @@ onboarding = false
 [theme]
 name = "catppuccin"
 
-# herdr owns the alt+ layer; ghostty/config.ghostty unbinds those keys so they get here.
+# Keys mirror the macOS Herdr app (herdrdev/herdr-app defaults/keys.macos.json):
+#   ⌘ → ctrl+shift   (plain ctrl+letter stays with the shell: ^W ^D ^T ^N ...)
+#   ⌘⇧ → ctrl+alt+shift when ctrl+shift+<key> is already taken
+#   ⌘1-9 → ctrl+1-9; the Mac's ctrl+1-9 (spaces) → alt+1-9
+#   ⌘⌥arrows → alt+arrows (GNOME owns ctrl+alt+arrows)
+# The desktop app uses the same map (herdr-app/keys.json). ghostty/config.ghostty
+# unbinds these keys so they reach herdr.
 [keys]
-prefix = "ctrl+a"
+prefix = "ctrl+a"                       # tmux-style prefix for everything else
 
-# Panes. Focus stays on prefix+h/j/k/l so C-h/j/k/l still reach nvim.
-split_vertical = "alt+backslash"   # split right
-split_horizontal = "alt+minus"     # split down
-close_pane = "alt+x"
-zoom = "alt+z"
-last_pane = "prefix+tab"
-resize_pane_left = "alt+shift+h"
+# Tabs                                   macOS
+new_tab = "ctrl+shift+t"                # ⌘T
+close_tab = "ctrl+shift+w"              # ⌘W
+next_tab = "ctrl+tab"                   # ⌃Tab / ⌘⇧]
+previous_tab = "ctrl+shift+tab"         # ⌃⇧Tab / ⌘⇧[
+switch_tab = "ctrl+1..9"                # ⌘1-9
+rename_tab = "f2"                       # F2
+
+# Spaces
+new_workspace = "ctrl+shift+n"          # ⌘N
+switch_workspace = "alt+1..9"           # ⌃1-9
+next_workspace = "ctrl+alt+]"           # ⌘⌥]
+previous_workspace = "ctrl+alt+["       # ⌘⌥[
+rename_workspace = "shift+f2"           # ⇧F2
+
+# Agents: with agent_panel_sort = "priority", the first ones are those waiting for you
+next_agent = "ctrl+shift+]"             # ⌘]
+previous_agent = "ctrl+shift+["         # ⌘[
+
+# Panes. ctrl+h/j/k/l stay free for nvim.
+split_vertical = "ctrl+shift+d"         # ⌘D   split right
+split_horizontal = "ctrl+alt+shift+d"   # ⌘⇧D  split down
+close_pane = "ctrl+alt+shift+w"         # ⌘⇧W
+zoom = "ctrl+shift+enter"               # ⌘⇧↩
+focus_pane_left = "alt+left"            # ⌘⌥←
+focus_pane_right = "alt+right"          # ⌘⌥→
+focus_pane_up = "alt+up"                # ⌘⌥↑
+focus_pane_down = "alt+down"            # ⌘⌥↓
+resize_pane_left = "alt+shift+h"        # (no macOS default)
 resize_pane_down = "alt+shift+j"
 resize_pane_up = "alt+shift+k"
 resize_pane_right = "alt+shift+l"
+last_pane = "prefix+tab"
 
-# Tabs
-new_tab = "alt+t"
-previous_tab = "alt+["
-next_tab = "alt+]"
-switch_tab = "alt+1..9"
-
-# Agents: with agent_panel_sort = "priority", the first ones are those waiting for you
-next_agent = "alt+a"
-previous_agent = "alt+shift+a"
+# App
+toggle_sidebar = "ctrl+shift+b"         # ⌘B
+goto = "ctrl+shift+p"                   # ⌘⇧P (closest TUI equivalent of the palette)
+settings = "ctrl+comma"                 # ⌘,
+help = "ctrl+shift+slash"               # ⌘/
 
 # Worktree spaces: one checkout per parallel task (new: prefix+shift+g)
 open_worktree = "prefix+shift+o"
