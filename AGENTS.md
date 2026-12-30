@@ -38,6 +38,7 @@ Personal dotfiles for Ubuntu and macOS. `README.md` has the full layout. This fi
   `nvim/lua/custom/plugins/herdr.lua` the nvim side. Keep the key tables in the README in sync with both.
 - `ai/claude/hooks/session-context.sh` prints where a session runs. It must stay generic: machine facts go in the
   untracked `~/.claude/host-context.md`.
+- `ai/claude/hooks/herdr-name.py` names herdr spaces/tabs (TUI and herdr-core). It must never overwrite hand-made names.
 - `starship/starship.toml` uses an explicit `format` allow-list. Don't add cloud/k8s context modules.
   Nerd Font glyphs can get stripped by some editors and tools, so check them with a codepoint dump after editing.
 - `ai/claude/` holds Claude Code `settings.json` and its hooks. `~/.claude/CLAUDE.md` stays per machine and isn't tracked yet.

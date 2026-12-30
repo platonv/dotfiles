@@ -1,8 +1,48 @@
 # herdr TUI config, linked to ~/.config/herdr/config.toml.
 # All defaults: herdr --default-config. Validate: herdr config check. Apply: herdr server reload-config.
+# Shared between machines.
 
+onboarding = false
+
+[theme]
+name = "catppuccin"
+
+# herdr owns the alt+ layer; ghostty/config.ghostty unbinds those keys so they get here.
 [keys]
 prefix = "ctrl+a"
+
+# Panes. Focus stays on prefix+h/j/k/l so C-h/j/k/l still reach nvim.
+split_vertical = "alt+backslash"   # split right
+split_horizontal = "alt+minus"     # split down
+close_pane = "alt+x"
+zoom = "alt+z"
+last_pane = "prefix+tab"
+resize_pane_left = "alt+shift+h"
+resize_pane_down = "alt+shift+j"
+resize_pane_up = "alt+shift+k"
+resize_pane_right = "alt+shift+l"
+
+# Tabs
+new_tab = "alt+t"
+previous_tab = "alt+["
+next_tab = "alt+]"
+switch_tab = "alt+1..9"
+
+# Agents: with agent_panel_sort = "priority", the first ones are those waiting for you
+next_agent = "alt+a"
+previous_agent = "alt+shift+a"
+
+# Worktree spaces: one checkout per parallel task (new: prefix+shift+g)
+open_worktree = "prefix+shift+o"
+remove_worktree = "prefix+shift+k"
+
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+description = "lazygit"
 
 # Plugin keys. The plugins' own suggestions (prefix+e/o/g) are taken by herdr defaults, so these use free keys.
 [[keys.command]]
@@ -28,3 +68,19 @@ key = "prefix+a"
 type = "plugin_action"
 command = "chmarax.herdr-nvim.pick-file"
 description = "open file the agent worked on"
+
+[ui]
+sidebar_width = 36
+sidebar_max_width = 44
+agent_panel_sort = "priority"
+
+# Names come from ai/claude/hooks/herdr-name.py ($task = Claude session title)
+[ui.sidebar.spaces]
+rows = [["state_icon", "workspace"], ["$task"], ["branch", "git_status"]]
+
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace"], ["terminal_title_stripped"], ["state_text", "agent"]]
+
+# Desktop notifications go through the outer terminal, so they also work over SSH
+[ui.toast]
+delivery = "terminal"

@@ -98,11 +98,8 @@ Anything `link.sh` would replace gets moved to `~/.dotfiles-backup/<timestamp>/`
 
 | Keys | Action |
 |---|---|
-| `alt+\` / `alt+-` | split right / down |
+| `ctrl+shift+o` / `ctrl+shift+e` | split right / down (Ghostty defaults) |
 | `ctrl+h/j/k/l` | move between splits |
-| `alt+shift+h/j/k/l` | resize split |
-| `alt+z` / `alt+x` | zoom / close split |
-| `alt+t`, `alt+[` / `alt+]` | new tab, prev / next tab |
 | `alt+.` | command palette |
 | `ctrl+shift+f` | search scrollback |
 
@@ -141,8 +138,15 @@ Prefix is **`ctrl+a`**. `prefix ?` lists every binding.
 
 | Keys | Action |
 |---|---|
-| `prefix v` / `prefix -` | split right / down |
-| `prefix c` / `prefix q` | new tab / detach (everything keeps running) |
+| `alt+\` / `alt+-` | split right / down |
+| `alt+x` / `alt+z` | close / zoom pane |
+| `prefix h/j/k/l`, `prefix tab` | move between panes, last pane |
+| `alt+shift+h/j/k/l` | resize pane |
+| `alt+t`, `alt+[` / `alt+]`, `alt+1..9` | new tab, prev / next tab, jump to tab |
+| `alt+a` / `alt+shift+a` | next / previous agent (the ones waiting for you sort first) |
+| `prefix shift+g`, `prefix shift+o`, `prefix shift+k` | new / open / remove worktree space |
+| `alt+g` | lazygit popup |
+| `prefix q` | detach (everything keeps running) |
 | `prefix d` / `prefix alt+g` | git changes in a sidebar / tab ([gitview](https://github.com/ChmaraX/herdr-gitview)) |
 | `prefix f` / `prefix a` | nvim sidebar / open a file the agent touched ([herdr-nvim](https://github.com/ChmaraX/herdr-nvim)) |
 | nvim: `<leader>ac`, `<leader>as` / `<leader>aS` | comment on code, then paste / submit the comments to an agent |
@@ -155,8 +159,11 @@ Prefix is **`ctrl+a`**. `prefix ?` lists every binding.
 - **Session context:** a SessionStart hook (`ai/claude/hooks/session-context.sh`) tells each Claude which host and
   terminal (herdr, SSH) it runs in. Facts about one machine go in the untracked `~/.claude/host-context.md`.
 
+- **Names:** `ai/claude/hooks/herdr-name.py` names spaces and tabs after the repo and the Claude session title.
+  Names you set by hand are left alone.
+
 Rules of thumb:
-- **Parallel edits:** one worktree per task (`cw`). Never run two Claudes editing the same checkout.
+- **Parallel edits:** one worktree per task (`cw`, or a herdr worktree space). Never run two Claudes editing the same checkout.
 - **Read-only fan-out** (research, review, running tests): subagents inside one session. Cheaper, and their noise stays out of the main session's context.
 - `claude -w` only works in a git repo you've already trusted (run plain `claude` there once). On exit Claude asks whether to keep the worktree.
 
