@@ -10,9 +10,8 @@
 theme = Catppuccin Mocha
 font-family = JetBrainsMono Nerd Font
 font-size = 13
-background-opacity = 0.9
+background-opacity = 1
 # Only takes effect on macOS (and some Linux compositors).
-background-blur = 20
 window-padding-x = 6
 window-padding-y = 4
 

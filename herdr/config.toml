@@ -7,6 +7,12 @@ onboarding = false
 [theme]
 name = "catppuccin"
 
+# Separate the sidebar from the terminal (#1e1e2e): darker sidebar, clear current row, visible divider
+[theme.custom]
+sidebar_bg = "#11111b"
+active_row_bg = "#313244"
+surface_dim = "#585b70"
+
 # Keys mirror the macOS Herdr app (herdrdev/herdr-app defaults/keys.macos.json):
 #   ⌘ → ctrl+shift   (plain ctrl+letter stays with the shell: ^W ^D ^T ^N ...)
 #   ⌘⇧ → ctrl+alt+shift when ctrl+shift+<key> is already taken
